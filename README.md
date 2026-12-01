@@ -14,6 +14,14 @@
 > **不想下载？** 直接在这儿试：**<https://lee2277-t.github.io/awesome-lee2277/>**
 > （同一份代码，纯前端，表格只在浏览器里读）
 
+## 先试这三个项目
+
+| 你想做什么 | 可以先打开什么 |
+|---|---|
+| 在 Power BI Desktop 查看 Agent 生成的报表 | [PBIP Forge 销售仪表板示例](https://github.com/Lee2277-t/pbip-forge/releases/tag/demo-v1) |
+| 在 DaVinci Resolve 导入 Agent 生成的时间线 | [dsh-resolve 时间线示例](https://github.com/Lee2277-t/dsh-resolve/releases/tag/demo-v1) |
+| 用虚构账表试一遍应收应付核对 | [双边对账工具的示例步骤](https://github.com/Lee2277-t/audit-reconciliation-desk#用示例账表试一次) |
+
 ## DeepSeek Harness 插件
 
 装上就能在 Harness 里直接调用，无需另开窗口。
