@@ -2,7 +2,7 @@
 
 一个人做的一堆工具。大致分两类：**给 AI agent 用的插件**，和**给会计/审计日常用的离线小工具**。
 
-全部本地运行，绝大多数不联网、不上传数据。许可证以各仓库自带的 LICENSE 为准：基础设施类多为 AGPL-3.0；mediakit 与 agent-handoff-relay 为 MIT；awesome-dsh-plugin 为 CC0。
+全部本地运行，绝大多数不联网、不上传数据。所有自有仓库统一 [MIT](LICENSE)；fork 的 awesome-dsh-plugin 为 CC0；第三方内容以各仓库的声明为准。
 
 > Tools I actually use. Mostly two kinds: plugins that give an AI agent new abilities, and offline single-file utilities for accounting/audit work. Everything runs locally; most never touch the network.
 
@@ -130,4 +130,4 @@ dsh plugin add <仓库地址>
 
 这些工具都是先有具体问题、再有代码的：对账对到半夜、交付包解压出来是乱码、中文字体 9 MB 拖垮首屏、小程序因为隐私声明被驳回。写下来是为了下次不用重来一遍。
 
-License: [AGPL-3.0](LICENSE)
+License: [MIT](LICENSE)
