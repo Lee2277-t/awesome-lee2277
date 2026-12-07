@@ -99,7 +99,7 @@
 
 | 仓库 | 说明 |
 |---|---|
-| [agent-skills](https://github.com/Lee2277-t/agent-skills) | 35 个实战迭代出来的 agent 技能，每个都写明**什么时候不该用** |
+| [agent-skills](https://github.com/Lee2277-t/agent-skills) | 35 个 agent 技能（含少量整理自 MIT/Apache 上游），每个都写明**什么时候不该用** |
 | [skill-hub](https://github.com/Lee2277-t/skill-hub) | 把散落各处的技能收拢成一份可检索索引，写进 `AGENTS.md` 让 DSH / Codex / Claude 自动看见 |
 | [skill-library](https://github.com/Lee2277-t/skill-library) | 本机技能库本体：106 个技能目录、14 个分类，可路径读取 |
 
