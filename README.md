@@ -85,7 +85,6 @@
 
 | 仓库 | 解决什么问题 | 下载 |
 |---|---|---|
-| [audit-reconciliation-desk](https://github.com/Lee2277-t/audit-reconciliation-desk) | 应收应付逐家核对净额的双边对账核销，网页版双击即用，另有桌面版 | [ZIP](https://github.com/Lee2277-t/audit-reconciliation-desk/releases/latest) |
 | [credit-doc-field-review](https://github.com/Lee2277-t/credit-doc-field-review) | 抽取信贷资料里的字段，点字段能定位回原文，逐项确认后导出结果表 | [ZIP](https://github.com/Lee2277-t/credit-doc-field-review/releases/latest) |
 
 ## 文档、翻译与媒体
