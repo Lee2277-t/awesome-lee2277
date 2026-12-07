@@ -2,13 +2,13 @@
 
 一个人做的一堆工具。大致分两类：**给 AI agent 用的插件**，和**给会计/审计日常用的离线小工具**。
 
-全部本地运行，绝大多数不联网、不上传数据。许可证统一 AGPL-3.0。
+全部本地运行，绝大多数不联网、不上传数据。许可证以各仓库自带的 LICENSE 为准：基础设施类多为 AGPL-3.0；mediakit 与 agent-handoff-relay 为 MIT；awesome-dsh-plugin 为 CC0。
 
 > Tools I actually use. Mostly two kinds: plugins that give an AI agent new abilities, and offline single-file utilities for accounting/audit work. Everything runs locally; most never touch the network.
 
 ---
 
-> **会计/审计专业的同学**：看下面「审计与财务工具」那一节。五个工具都是双击运行，
+> **会计/审计专业的同学**：看下面「审计与财务工具」那一节。七个工具都是双击运行，
 > 不用装 Python、不用登录、不会把客户数据传到任何地方。实习前一天装上就够用。
 >
 > **不想下载？** 直接在这儿试：**<https://lee2277-t.github.io/awesome-lee2277/>**
@@ -85,6 +85,7 @@
 | [document-translator](https://github.com/Lee2277-t/document-translator) | Windows 桌面文档翻译，支持双语输出、扫描件 OCR、本地离线翻译 |
 | [jingyin-watermark-remover](https://github.com/Lee2277-t/jingyin-watermark-remover) | 本机批量去除图片与视频水印，三种修复引擎，视频逐帧修复与动态跟踪 |
 | [mediakit](https://github.com/Lee2277-t/mediakit) | 给 agent 用的媒体命令行 + MCP 服务：看视频、分析音乐、字幕、配音、卡点剪辑 |
+| [material-indexer](https://github.com/Lee2277-t/material-indexer) | 本地媒体编目：离线检索、预览与归档输出，给 Codex / DSH NEXT 用 |
 
 ## 系统与发布
 
@@ -92,6 +93,7 @@
 |---|---|
 | [win-cache-relocator](https://github.com/Lee2277-t/win-cache-relocator) | 把 C 盘上会一直长回来的缓存目录搬到别的盘，原路径留 Junction，复制前逐字节校验，可一键撤销 |
 | [github-publish-playbook](https://github.com/Lee2277-t/github-publish-playbook) | 从本地到 GitHub Release 的完整手册：隐私清洗、命令速查、排错 |
+| [agent-handoff-relay](https://github.com/Lee2277-t/agent-handoff-relay) | 中断的工作如何续接：接力包 + Windows x64 便携版 |
 
 ## 技能与索引
 
@@ -99,8 +101,9 @@
 |---|---|
 | [agent-skills](https://github.com/Lee2277-t/agent-skills) | 35 个实战迭代出来的 agent 技能，每个都写明**什么时候不该用** |
 | [skill-hub](https://github.com/Lee2277-t/skill-hub) | 把散落各处的技能收拢成一份可检索索引，写进 `AGENTS.md` 让 DSH / Codex / Claude 自动看见 |
+| [skill-library](https://github.com/Lee2277-t/skill-library) | 本机技能库本体：106 个技能目录、14 个分类，可路径读取 |
 
-另有一个包含 173 个技能、14 个分类的私有技能库。工具已经公开（见 `dsh-skill-index`），技能内容因为是给自己的，暂不对外。
+技能库本身也已公开：[skill-library](https://github.com/Lee2277-t/skill-library)（106 个技能目录、14 个分类，合集子技能算上共 180 个 `SKILL.md`）；按需检索见 `dsh-skill-index`。
 
 ## 其他
 
