@@ -8,7 +8,7 @@
 
 ---
 
-> **会计/审计专业的同学**：看下面「审计与财务工具」那一节。七个工具都是双击运行，
+> **会计/审计专业的同学**：看下面「审计工具包」那一节。六个工具都是双击运行，
 > 不用装 Python、不用登录、不会把客户数据传到任何地方。实习前一天装上就够用。
 >
 > **不想下载？** 直接在这儿试：**<https://lee2277-t.github.io/awesome-lee2277/>**
@@ -39,29 +39,30 @@
 
 前六个已提交到 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 目录，通过审核即可在目录里搜到。
 
-## 审计与财务工具
+## 审计工具包
 
-**审计实习最费时间的五件事，各有一个工具。下载即用，不装软件、不联网、客户数据不出本机。**
+**六件工具，一个入口：<https://lee2277-t.github.io/awesome-lee2277/>**
 
-| 工具 | 解决什么问题 | 下载 |
-|---|---|---|
-| [底稿填充助手](https://github.com/Lee2277-t/workpaper-filler) | 序时账按客户汇总，填进底稿明细表，**公式一行不动**；填之前先告诉你填第几行到第几行 | [ZIP](https://github.com/Lee2277-t/workpaper-filler/releases/latest) |
-| [勾稽助手](https://github.com/Lee2277-t/gouji-reconciler) | 明细表 → 科目余额表 → 试算表三级勾稽，差异、未映射科目、单边项目逐项列出 | [ZIP](https://github.com/Lee2277-t/gouji-reconciler/releases/latest) |
-| [抽凭助手](https://github.com/Lee2277-t/vouching-sampler) | 认表、抽样、生成抽凭表、回录评估，一条流水线 | [ZIP](https://github.com/Lee2277-t/vouching-sampler/releases/latest) |
-| [截止测试助手](https://github.com/Lee2277-t/cutoff-tester) | 按资产负债表日切分单据流水，生成截止测试底稿 | [ZIP](https://github.com/Lee2277-t/cutoff-tester/releases/latest) |
-| [函证助手](https://github.com/Lee2277-t/confirmation-letter) | 从往来余额表生成函证控制表和询证函 | [ZIP](https://github.com/Lee2277-t/confirmation-letter/releases/latest) |
+审计实习最费时间的六件事，各有一个工具。在线试用，或下载 ZIP 双击打开；不装软件、不联网、客户数据不出本机。
+
+| 工具 | 场景 | 在线试用 | 下载 |
+|---|---|---|---|
+| [底稿填充助手](https://github.com/Lee2277-t/workpaper-filler) | 序时账按客户汇总，填进底稿明细表，**公式一行不动**；填之前先告诉你填第几行到第几行 | [试用](https://lee2277-t.github.io/workpaper-filler/) | [ZIP](https://github.com/Lee2277-t/workpaper-filler/releases/latest) |
+| [勾稽助手](https://github.com/Lee2277-t/gouji-reconciler) | 明细表 → 科目余额表 → 试算表三级勾稽，差异、未映射科目、单边项目逐项列出 | [试用](https://lee2277-t.github.io/gouji-reconciler/) | [ZIP](https://github.com/Lee2277-t/gouji-reconciler/releases/latest) |
+| [抽凭助手](https://github.com/Lee2277-t/vouching-sampler) | 认表、抽样、生成抽凭表、回录评估，一条流水线 | [试用](https://lee2277-t.github.io/vouching-sampler/) | [ZIP](https://github.com/Lee2277-t/vouching-sampler/releases/latest) |
+| [截止测试助手](https://github.com/Lee2277-t/cutoff-tester) | 按资产负债表日切分单据流水，生成截止测试底稿 | [试用](https://lee2277-t.github.io/cutoff-tester/) | [ZIP](https://github.com/Lee2277-t/cutoff-tester/releases/latest) |
+| [函证助手](https://github.com/Lee2277-t/confirmation-letter) | 从往来余额表生成函证控制表和询证函 | [试用](https://lee2277-t.github.io/confirmation-letter/) | [ZIP](https://github.com/Lee2277-t/confirmation-letter/releases/latest) |
+| [双边对账工具](https://github.com/Lee2277-t/audit-reconciliation-desk) | 应收、应付逐家核对净额；容差核销、差异分析、导出底稿 | [试用](https://lee2277-t.github.io/audit-reconciliation-desk/) | [桌面版](https://github.com/Lee2277-t/audit-reconciliation-desk/releases/tag/v1.0.1) |
+
+**一次下齐**：[审计工具包 v1.0（audit-toolbox-v1.0.zip）](https://github.com/Lee2277-t/awesome-lee2277/releases/tag/v1.0-toolbox)
+——6 个工具 + 一份使用说明，解压双击 `index.html` 即用，断网也能跑。
 
 ![底稿填充助手](docs/workpaper.png)
 
 <sub>底稿填充助手：认不准版式就让你自己填行号，不会把客户写进账龄表。</sub>
 
-| 其他审计/财务工具 | 解决什么问题 | 下载 |
-|---|---|---|
-| [audit-reconciliation-desk](https://github.com/Lee2277-t/audit-reconciliation-desk) | 应收应付逐家核对净额的双边对账核销，网页版双击即用，另有桌面版 | [ZIP](https://github.com/Lee2277-t/audit-reconciliation-desk/releases/latest) |
-| [credit-doc-field-review](https://github.com/Lee2277-t/credit-doc-field-review) | 抽取信贷资料里的字段，点字段能定位回原文，逐项确认后导出结果表 | [ZIP](https://github.com/Lee2277-t/credit-doc-field-review/releases/latest) |
-
 <details>
-<summary><b>另外四个工具的界面（点开看）</b></summary>
+<summary><b>另外五个工具的界面（点开看）</b></summary>
 
 **勾稽助手** — 科目余额表 → 试算表，逐项对账
 ![勾稽助手](docs/gouji.png)
@@ -75,7 +76,17 @@
 **函证助手** — 往来余额 → 函证控制表
 ![函证助手](docs/letter.png)
 
+**双边对账工具** — 应收、应付逐家核对净额
+![双边对账工具](docs/desk.png)
+
 </details>
+
+## 其他审计/财务工具
+
+| 仓库 | 解决什么问题 | 下载 |
+|---|---|---|
+| [audit-reconciliation-desk](https://github.com/Lee2277-t/audit-reconciliation-desk) | 应收应付逐家核对净额的双边对账核销，网页版双击即用，另有桌面版 | [ZIP](https://github.com/Lee2277-t/audit-reconciliation-desk/releases/latest) |
+| [credit-doc-field-review](https://github.com/Lee2277-t/credit-doc-field-review) | 抽取信贷资料里的字段，点字段能定位回原文，逐项确认后导出结果表 | [ZIP](https://github.com/Lee2277-t/credit-doc-field-review/releases/latest) |
 
 ## 文档、翻译与媒体
 
