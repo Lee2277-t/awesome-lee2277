@@ -85,7 +85,7 @@
 - **金额单位搞错**：表里是「万元」而工具按元算，数字会差 10000 倍。先把列改成元再导入。
 - **只导了出库没导入库**：截止测试要两边看，缺一边就变成单边核对。
 
-![截止测试助手三步演示](https://raw.githubusercontent.com/Lee2277-t/cutoff-tester/main/docs/demo.gif)
+![截止测试助手三步演示](https://raw.githubusercontent.com/Lee2277-t/cutoff-tester/master/docs/demo.gif)
 
 在线试用 <https://lee2277-t.github.io/cutoff-tester/> · 下载 <https://github.com/Lee2277-t/cutoff-tester/releases/latest>
 
@@ -139,7 +139,7 @@
 - **行号区间没核对**：自动判断只是建议，版式千差万别。填错区间时会退回自动判断，别以为它照你说的填了。
 - **用「直接生成 xlsx」插行**：它不支持插行（客户有 7 户、空行只有 6 行时），这种情况必须用宏。
 
-![底稿填充助手三步演示](https://raw.githubusercontent.com/Lee2277-t/workpaper-filler/main/docs/demo.gif)
+![底稿填充助手三步演示](https://raw.githubusercontent.com/Lee2277-t/workpaper-filler/master/docs/demo.gif)
 
 在线试用 <https://lee2277-t.github.io/workpaper-filler/> · 下载 <https://github.com/Lee2277-t/workpaper-filler/releases/latest>
 
@@ -164,7 +164,7 @@
 - **一家公司挂多个科目**：工具按对方单位合并成一户、金额相加——函证是按单位发的，不是按科目。别看到金额比自己算的大就以为错了。
 - **银行询证函不在这里**：本工具出的是企业往来款项的通用格式，银行那份有固定十四项格式，得用事务所模板。
 
-![函证助手三步演示](https://raw.githubusercontent.com/Lee2277-t/confirmation-letter/main/docs/demo.gif)
+![函证助手三步演示](https://raw.githubusercontent.com/Lee2277-t/confirmation-letter/master/docs/demo.gif)
 
 在线试用 <https://lee2277-t.github.io/confirmation-letter/> · 下载 <https://github.com/Lee2277-t/confirmation-letter/releases/latest>
 

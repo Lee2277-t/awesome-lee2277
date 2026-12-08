@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>审计实习第一天：6 个离线工具 30 分钟上手</title>
+<meta name="description" content="按现场真实顺序（抽凭→截止→勾稽→底稿→函证→对账）写六个离线审计工具的用法：什么时候用、准备什么文件、三步怎么点、输出什么、常见坑。">
+<style>
+  :root { --ink:#1d2129; --muted:#6b7280; --line:#e5e7eb; --accent:#2563eb; --bg:#f7f8fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:840px; margin:0 auto; padding:36px 24px 90px; background:#fff; }
+  @media (min-width:900px) { .wrap { margin:28px auto; border:1px solid var(--line); border-radius:16px; padding:44px 56px 72px; } }
+  h1 { font-size:30px; line-height:1.35; margin:0 0 6px; letter-spacing:-.4px; }
+  h2 { font-size:23px; margin:44px 0 12px; padding-top:18px; border-top:1px solid var(--line); }
+  h3 { font-size:17px; margin:26px 0 8px; }
+  p, li { color:#333a45; }
+  a { color:var(--accent); }
+  blockquote { margin:18px 0; padding:12px 18px; background:#eff6ff; border-left:4px solid #93c5fd; border-radius:0 10px 10px 0; }
+  blockquote p { margin:0; }
+  hr { border:0; border-top:1px solid var(--line); margin:34px 0; }
+  code { background:#f1f5f9; padding:1px 5px; border-radius:5px; font-size:14px; }
+  img { max-width:100%; border:1px solid var(--line); border-radius:10px; display:block; margin:14px 0 6px; }
+  .table-wrap { overflow-x:auto; margin:16px 0; }
+  table { border-collapse:collapse; width:100%; font-size:14.5px; }
+  th, td { border:1px solid var(--line); padding:8px 12px; text-align:left; vertical-align:top; }
+  th { background:#f8fafc; white-space:nowrap; }
+  .top { display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:22px; font-size:14px; }
+  .top a { text-decoration:none; font-weight:600; }
+  .src { color:var(--muted); font-size:13px; margin-top:40px; padding-top:16px; border-top:1px solid var(--line); }
+  .src a { color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../">← 审计工具包首页</a>
+    <a href="https://github.com/Lee2277-t/awesome-lee2277/releases/tag/v1.1-toolbox">下载整包 v1.1</a>
+  </div>
+<h1>审计实习第一天：6 个离线工具 30 分钟上手</h1>
+<p>这份文档按<strong>现场真实顺序</strong>排：先抽凭，再截止，再勾稽，填底稿，发函证，最后对账。
+每个工具只讲四件事：<strong>什么时候用、准备什么文件、三步怎么点、出来的是什么</strong>，最后附两条最容易踩的坑。</p>
+<p>六个工具都是<strong>单页 HTML，双击就开</strong>（Chrome / Edge），不装软件、不联网，表格只在你自己浏览器里读。
+不想下载就用在线试用，代码是同一份。</p>
+<blockquote>
+<p>整包下载：<strong><a href="https://github.com/Lee2277-t/awesome-lee2277/releases/tag/v1.1-toolbox">审计工具包 v1.1（audit-toolbox-v1.1.zip）</a></strong> —— 6 个工具 + 各自的示例数据 + 一页使用说明，解压双击 <code>index.html</code>。</p>
+</blockquote>
+<hr />
+<h2>0. 开工前 3 分钟：把文件摆好</h2>
+<p>建一个文件夹，比如 <code>D:\审计-某某公司\</code>，按工具分开放。<strong>不要改客户原始文件名</strong>——出问题时要能对回去。</p>
+<div class="table-wrap"><table><thead><tr><th>工具</th><th>你要找的东西</th><th>常见文件名</th></tr></thead><tbody><tr><td>抽凭</td><td>明细账 / 序时账（能按月导出的，全导）</td><td><code>序时账.xlsx</code>、<code>明细账 1-6月.xlsx</code></td></tr><tr><td>截止</td><td>出入库单、发票、物流记录的流水</td><td><code>销售出库明细.xlsx</code>、<code>发货记录.csv</code></td></tr><tr><td>勾稽</td><td>科目余额表、试算表（或报表）、明细表</td><td><code>科目余额表.xlsx</code>、<code>试算表.xlsx</code></td></tr><tr><td>底稿</td><td>事务所底稿模板 + 序时账/科目余额表</td><td><code>应收账款明细表.xlsx</code></td></tr><tr><td>函证</td><td>往来余额表（单位名称 + 期末余额）</td><td><code>应收账款余额表.xlsx</code></td></tr><tr><td>对账</td><td>应收、应付两张账（或一个工作簿两张表）</td><td><code>应收.xlsx</code>、<code>应付.xlsx</code></td></tr></tbody></table></div>
+<p><strong>六个工具里五个有「示例数据」按钮</strong>，没有客户文件也能先跑一遍看效果。底稿填充助手没有示例按钮，用仓库里的 <code>samples/wp-template.xlsx</code> 和 <code>samples/wp-journal.xlsx</code> 练手。</p>
+<h2>30 分钟怎么排</h2>
+<div class="table-wrap"><table><thead><tr><th>时间</th><th>做什么</th><th>工具</th></tr></thead><tbody><tr><td>0–8 分</td><td>认表 → 抽样 → 出抽凭表，拿着去翻凭证</td><td><a href="#1-%E6%8A%BD%E5%87%AD8-%E5%88%86%E9%92%9F">抽凭助手</a></td></tr><tr><td>8–13 分</td><td>把截止日前后的单据切开，出截止测试表</td><td><a href="#2-%E6%88%AA%E6%AD%A2%E6%B5%8B%E8%AF%955-%E5%88%86%E9%92%9F">截止测试助手</a></td></tr><tr><td>13–18 分</td><td>科目余额表 ↔ 试算表，逐项看差异</td><td><a href="#3-%E5%8B%BE%E7%A8%BD5-%E5%88%86%E9%92%9F">勾稽助手</a></td></tr><tr><td>18–23 分</td><td>序时账按客户汇总，填进底稿空行</td><td><a href="#4-%E5%A1%AB%E5%BA%95%E7%A8%BF5-%E5%88%86%E9%92%9F">底稿填充助手</a></td></tr><tr><td>23–28 分</td><td>挑要函证的单位，出控制表和询证函</td><td><a href="#5-%E5%87%BD%E8%AF%815-%E5%88%86%E9%92%9F">函证助手</a></td></tr><tr><td>28–30 分</td><td>应收应付逐家核净额，重点户单独看</td><td><a href="#6-%E5%AF%B9%E8%B4%A62-%E5%88%86%E9%92%9F">双边对账</a></td></tr></tbody></table></div>
+<hr />
+<h2>1. 抽凭（8 分钟）</h2>
+<p><strong>什么时候用</strong>：底稿要求「抽查 XX 笔凭证」，你手上只有一份序时账，要挑出该翻哪几本、哪几号。</p>
+<p><strong>准备什么</strong>：明细账或序时账，xlsx / xls / csv 都行，可以一次选多份（按月导出的 12 个文件会合并成一个总体）。
+只要有日期、凭证号、科目、借贷金额就能抽，摘要没有也能跑。</p>
+<p><strong>三步操作</strong></p>
+<ol>
+<li>双击 <code>index.html</code> → 点「选择 Excel 文件」（或者点「没有文件？用示例数据试一下」，先看长什么样）。</li>
+<li>看绿条那一行：<code>已认出 48 笔，合计 867,360.00，日期 2026-01-01 ~ 2026-04-29</code>。<strong>对不上就停下来</strong>，切「高级」看列识别，日期/金额错位是最常见的。</li>
+<li>填科目关键词（如 <code>应收账款</code>）→ 点「生成并下载抽凭表」。</li>
+</ol>
+<p><strong>出来什么</strong>：一个五页的 xlsx —— 抽凭表 / 抽样信息 / 排除清单 / 数据检查 / 说明。
+抽凭表每行带原始行号，现场翻完在「核对结论」「错报金额」两列手填，再把这份文件选回第 4 步，能算出例外和错报上限。</p>
+<p><strong>常见坑</strong></p>
+<ul>
+<li><strong>科目关键词不填</strong>，整个序时账都进总体，样本全是银行和往来，白抽。示例数据里就有 12 笔因科目不含关键词被排除。</li>
+<li><strong>种子（默认 20260101）要记进底稿</strong>。同一个种子 + 同一组参数，谁重跑都是同一批；换了种子又不说，复核的人没法复现。</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/Lee2277-t/vouching-sampler/main/docs/demo.gif" alt="抽凭助手三步演示" /></p>
+<p>在线试用 <a href="https://lee2277-t.github.io/vouching-sampler/">https://lee2277-t.github.io/vouching-sampler/</a> · 下载 <a href="https://github.com/Lee2277-t/vouching-sampler/releases/latest">https://github.com/Lee2277-t/vouching-sampler/releases/latest</a></p>
+<hr />
+<h2>2. 截止测试（5 分钟）</h2>
+<p><strong>什么时候用</strong>：资产负债表日前后各几天的单据要逐笔看到账没有——期末压单、期后开票都在这一步露出来。</p>
+<p><strong>准备什么</strong>：出入库单 / 发票 / 物流记录的流水表，<strong>必须有一列日期、一列金额，金额单位是元</strong>。读不出来的行会带原表行号列出来，不会悄悄跳过。</p>
+<p><strong>三步操作</strong></p>
+<ol>
+<li>选文件（或点「用示例数据试一下」）。</li>
+<li>填被审计单位、资产负债表日（<code>2025-12-31</code>）、前后几天（<code>5</code>）。窗口只影响「临近」这一列的标记，不影响本期/下期的划分。</li>
+<li>核对四个数字：截止日前（本期）3 笔 / 216,000.00、截止日后（下期）3 笔 / 136,500.00、临近 5 笔 → 点「生成并下载截止测试表」。</li>
+</ol>
+<p><strong>出来什么</strong>：<code>截止测试_被审计单位_2025-12-31.xlsx</code>，每笔一行，带原表行号。
+其中「是否跨期」「核对结果」「差异」「差异说明」四列<strong>是空的</strong>——那几列要你自己填，工具不预填假数据。</p>
+<p><strong>常见坑</strong></p>
+<ul>
+<li><strong>金额单位搞错</strong>：表里是「万元」而工具按元算，数字会差 10000 倍。先把列改成元再导入。</li>
+<li><strong>只导了出库没导入库</strong>：截止测试要两边看，缺一边就变成单边核对。</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/Lee2277-t/cutoff-tester/master/docs/demo.gif" alt="截止测试助手三步演示" /></p>
+<p>在线试用 <a href="https://lee2277-t.github.io/cutoff-tester/">https://lee2277-t.github.io/cutoff-tester/</a> · 下载 <a href="https://github.com/Lee2277-t/cutoff-tester/releases/latest">https://github.com/Lee2277-t/cutoff-tester/releases/latest</a></p>
+<hr />
+<h2>3. 勾稽（5 分钟）</h2>
+<p><strong>什么时候用</strong>：明细表、科目余额表、试算表/报表三张表对不上，要找出是哪个科目漏了、重复了，还是单边挂着。</p>
+<p><strong>准备什么</strong>：左边科目余额表（客户系统导出的余额表/余额明细表都认），右边试算表或报表。
+有明细表就一起选上，能做三级勾稽；没有就只做两级。</p>
+<p><strong>三步操作</strong></p>
+<ol>
+<li>选科目余额表 → 立刻出一行小结：<code>认出 9 个科目（末级 8 个，只算末级）；借方合计 1,860,000.00，贷方 1,860,000.00，借贷平</code>。</li>
+<li>选试算表 → 高级里确认「哪一栏 / 取哪一列金额 / 对比范围」，认错列就自己改。</li>
+<li>看第 4 节「看差异」：对上几项、差异几项、单边项目几项、未映射科目几个。</li>
+</ol>
+<p><strong>出来什么</strong>：一张勾稽底稿 xlsx（<code>勾稽_客户_期间_日期.xlsx</code>），差异逐项列到原表行号。
+没归到报表项目的科目会单独列出来，在框里写 <code>1526=其他非流动资产</code> 指定一次，之后遇到同一个编码自动归位。</p>
+<p><strong>常见坑</strong></p>
+<ul>
+<li><strong>汇总口径选错</strong>：上下级科目同时存在时选「全部科目」会重复计算，金额翻倍。默认「只算末级」是对的，别乱改。</li>
+<li><strong>单边项目不等于错</strong>：一边有一边没有，多半是项目名称写法不同或对方表漏行。工具只列出来，结论要你自己下。</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/Lee2277-t/gouji-reconciler/main/docs/demo.gif" alt="勾稽助手三步演示" /></p>
+<p>在线试用 <a href="https://lee2277-t.github.io/gouji-reconciler/">https://lee2277-t.github.io/gouji-reconciler/</a> · 下载 <a href="https://github.com/Lee2277-t/gouji-reconciler/releases/latest">https://github.com/Lee2277-t/gouji-reconciler/releases/latest</a></p>
+<hr />
+<h2>4. 填底稿（5 分钟）</h2>
+<p><strong>什么时候用</strong>：底稿的明细表留了一排空行等人填，你手上是几百行的序时账。</p>
+<p><strong>准备什么</strong>：① 事务所的底稿模板 xlsx（带公式的那份，别另存成 csv）；② 序时账或科目余额表。
+可选：从 Excel 复制「客户名 + 期初金额」两列粘进文本框——<strong>不填期初就按 0 算</strong>，有年初余额的客户期末会偏小。</p>
+<p><strong>三步操作</strong></p>
+<ol>
+<li>选底稿模板 → 工具认出「表头第 3 行，可填空行 8 行（第 4 行起）」。</li>
+<li>选数据源 → 填科目（<code>1221</code> 或 <code>其他应收款</code>）→ 出来 7 户、借方 211,000.00、贷方 33,000.00。</li>
+<li>核对「填写范围：第 4 行 — 第 11 行」，不对就手改 → 点「下载填充宏（推荐）」。</li>
+</ol>
+<p><strong>出来什么</strong>：三种取一种——填充宏 <code>.bas</code>（推荐，Excel 里 <code>Alt+F11</code> → 插入模块 → 粘贴 → <code>F5</code>）、明细行 CSV、直接生成填好的 xlsx。
+<strong>推荐宏</strong>：宏只写目标单元格，底稿的格式、合并、批注、图表全都不动；「直接生成 xlsx」会重写整个文件，格式可能变。</p>
+<p><strong>常见坑</strong></p>
+<ul>
+<li><strong>行号区间没核对</strong>：自动判断只是建议，版式千差万别。填错区间时会退回自动判断，别以为它照你说的填了。</li>
+<li><strong>用「直接生成 xlsx」插行</strong>：它不支持插行（客户有 7 户、空行只有 6 行时），这种情况必须用宏。</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/Lee2277-t/workpaper-filler/master/docs/demo.gif" alt="底稿填充助手三步演示" /></p>
+<p>在线试用 <a href="https://lee2277-t.github.io/workpaper-filler/">https://lee2277-t.github.io/workpaper-filler/</a> · 下载 <a href="https://github.com/Lee2277-t/workpaper-filler/releases/latest">https://github.com/Lee2277-t/workpaper-filler/releases/latest</a></p>
+<hr />
+<h2>5. 函证（5 分钟）</h2>
+<p><strong>什么时候用</strong>：要从往来余额里挑几家发函，还要一张能登记的函证控制表。</p>
+<p><strong>准备什么</strong>：往来余额表，至少两列——「单位名称（客户/供应商）」和「期末余额」。有科目、账号会一起带出来。</p>
+<p><strong>三步操作</strong></p>
+<ol>
+<li>选文件（或点「用示例数据试一下」）→ 识别结果一次性告诉你读了几户。</li>
+<li>选样：大额全要 + 其余随机补足（推荐）/ 只要超过金额的 / 纯随机 / 全部。门槛 500000、抽 10 户、种子 1 可以先按默认跑。</li>
+<li>看名单：抽中的默认勾上，<strong>没抽中但你认为必须函证的可以手动勾进来</strong> → 填被审计单位和截止日 → 生成控制表 / 询证函。</li>
+</ol>
+<p><strong>出来什么</strong>：<code>函证_被审计单位_2026-06-30_控制表.xlsx</code>（控制表里回函登记那几列是空的，自己填）+ 一份可打印的询证函。</p>
+<p><strong>常见坑</strong></p>
+<ul>
+<li><strong>一家公司挂多个科目</strong>：工具按对方单位合并成一户、金额相加——函证是按单位发的，不是按科目。别看到金额比自己算的大就以为错了。</li>
+<li><strong>银行询证函不在这里</strong>：本工具出的是企业往来款项的通用格式，银行那份有固定十四项格式，得用事务所模板。</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/Lee2277-t/confirmation-letter/master/docs/demo.gif" alt="函证助手三步演示" /></p>
+<p>在线试用 <a href="https://lee2277-t.github.io/confirmation-letter/">https://lee2277-t.github.io/confirmation-letter/</a> · 下载 <a href="https://github.com/Lee2277-t/confirmation-letter/releases/latest">https://github.com/Lee2277-t/confirmation-letter/releases/latest</a></p>
+<hr />
+<h2>6. 对账（2 分钟）</h2>
+<p><strong>什么时候用</strong>：应收、应付两家账要逐家核净额，找出同一笔两边都挂、金额对不上的户。</p>
+<p><strong>准备什么</strong>：两张表（应收、应付），或一个工作簿里的两张表。每张表要有企业名称和金额；工作表名或文件名含「应收」「应付」会自动认方向。</p>
+<p><strong>三步操作</strong></p>
+<ol>
+<li>把两张表拖进虚线框（或点「跑一遍内置示例」，企业名全是编的）。</li>
+<li>看汇总：6 家企业、净应收 197,200.00、净应付 50,000.00、重点复核 2 家。</li>
+<li>往下逐家看明细：应收合计、应付合计、净额（大减小）、标记（同向重复 / 可自动核销 / 负数量分类），点「明细」看原始行号。</li>
+</ol>
+<p><strong>出来什么</strong>：Excel 底稿（含「对账说明」页）、可打印/存 PDF、也可以只导出筛选出来的企业。</p>
+<p><strong>常见坑</strong></p>
+<ul>
+<li><strong>净额不等于可以抵销</strong>：它只是排序和准备函证用的差值。账上要不要抵销，看合同里有没有抵销权、报表怎么列报。</li>
+<li><strong>容差核销是提示，不是结论</strong>：默认 0.01 元，点「采纳」不会改动任何金额。</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/Lee2277-t/audit-reconciliation-desk/main/docs/demo.gif" alt="双边对账工具三步演示" /></p>
+<p>在线试用 <a href="https://lee2277-t.github.io/audit-reconciliation-desk/">https://lee2277-t.github.io/audit-reconciliation-desk/</a> · 桌面版 <a href="https://github.com/Lee2277-t/audit-reconciliation-desk/releases/tag/v1.0.1">https://github.com/Lee2277-t/audit-reconciliation-desk/releases/tag/v1.0.1</a></p>
+<hr />
+<h2>一张表记住：输进去什么、出来什么</h2>
+<div class="table-wrap"><table><thead><tr><th>工具</th><th>输入</th><th>输出</th><th>你不填就空着的列</th></tr></thead><tbody><tr><td>抽凭助手</td><td>序时账/明细账（可多份）</td><td>五页 xlsx：抽凭表/抽样信息/排除清单/数据检查/说明</td><td>核对结论、错报金额</td></tr><tr><td>截止测试助手</td><td>日期+金额的单据流水</td><td>截止测试表 xlsx（带原表行号）</td><td>是否跨期、核对结果、差异、差异说明</td></tr><tr><td>勾稽助手</td><td>科目余额表 + 试算表（+明细表）</td><td>勾稽底稿 xlsx（差异逐项）</td><td>—</td></tr><tr><td>底稿填充助手</td><td>底稿模板 + 序时账 + 科目</td><td>填充宏 <code>.bas</code> / CSV / 填好的 xlsx</td><td>—</td></tr><tr><td>函证助手</td><td>往来余额表</td><td>函证控制表 xlsx + 询证函（打印）</td><td>回函日期、回函金额、差异</td></tr><tr><td>双边对账</td><td>应收表 + 应付表</td><td>Excel 底稿（含对账说明页）/ PDF</td><td>复核结论、签字</td></tr></tbody></table></div>
+<h2>出问题先看这三处</h2>
+<ol>
+<li><strong>页面上的绿条/黄条</strong>：不是报错，是它在告诉你「我读到了什么」。日期、金额、笔数对不上，就回去改列识别（高级里）。</li>
+<li><strong>高级模式</strong>：认错列、表头行不对、表是竖排的，都在高级里手动指定。改对了会自动记住。</li>
+<li><strong>示例数据</strong>：先点「用示例数据试一下」跑通，再换成自己的文件。跑示例就出错，说明是浏览器太旧（用最新版 Chrome / Edge）。</li>
+</ol>
+<h2>链接汇总</h2>
+<div class="table-wrap"><table><thead><tr><th>工具</th><th>在线试用</th><th>下载</th></tr></thead><tbody><tr><td>抽凭助手</td><td><a href="https://lee2277-t.github.io/vouching-sampler/">https://lee2277-t.github.io/vouching-sampler/</a></td><td><a href="https://github.com/Lee2277-t/vouching-sampler/releases/latest">Release</a></td></tr><tr><td>截止测试助手</td><td><a href="https://lee2277-t.github.io/cutoff-tester/">https://lee2277-t.github.io/cutoff-tester/</a></td><td><a href="https://github.com/Lee2277-t/cutoff-tester/releases/latest">Release</a></td></tr><tr><td>勾稽助手</td><td><a href="https://lee2277-t.github.io/gouji-reconciler/">https://lee2277-t.github.io/gouji-reconciler/</a></td><td><a href="https://github.com/Lee2277-t/gouji-reconciler/releases/latest">Release</a></td></tr><tr><td>底稿填充助手</td><td><a href="https://lee2277-t.github.io/workpaper-filler/">https://lee2277-t.github.io/workpaper-filler/</a></td><td><a href="https://github.com/Lee2277-t/workpaper-filler/releases/latest">Release</a></td></tr><tr><td>函证助手</td><td><a href="https://lee2277-t.github.io/confirmation-letter/">https://lee2277-t.github.io/confirmation-letter/</a></td><td><a href="https://github.com/Lee2277-t/confirmation-letter/releases/latest">Release</a></td></tr><tr><td>双边对账</td><td><a href="https://lee2277-t.github.io/audit-reconciliation-desk/">https://lee2277-t.github.io/audit-reconciliation-desk/</a></td><td><a href="https://github.com/Lee2277-t/audit-reconciliation-desk/releases">Release</a></td></tr><tr><td><strong>整包</strong></td><td><a href="https://lee2277-t.github.io/awesome-lee2277/">https://lee2277-t.github.io/awesome-lee2277/</a></td><td><a href="https://github.com/Lee2277-t/awesome-lee2277/releases/tag/v1.1-toolbox">audit-toolbox-v1.1.zip</a></td></tr></tbody></table></div>
+<hr />
+<p><sub>这六个工具只做数据搬运和比对，<strong>不代替审计判断，也不作为审计证据</strong>；结论以人工复核和原始凭证为准。</sub></p>
+
+  <p class="src">本页与 <a href="audit-toolbox-30min.md">docs/audit-toolbox-30min.md</a> 同源，
+     改内容请改 `.md` 后重新生成 HTML。工具问题去对应仓库提 issue；六个工具都只做数据搬运和比对，不代替审计判断。</p>
+</div>
+</body>
+</html>
