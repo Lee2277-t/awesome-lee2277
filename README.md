@@ -11,6 +11,9 @@
 > **会计/审计专业的同学**：看下面「审计工具包」那一节。六个工具都是双击运行，
 > 不用装 Python、不用登录、不会把客户数据传到任何地方。实习前一天装上就够用。
 >
+> **第一次用，先看这个**：**[审计实习第一天：6 个离线工具 30 分钟上手](docs/audit-toolbox-30min.md)**
+> ——按真实工作顺序（抽凭 → 截止 → 勾稽 → 底稿 → 函证 → 对账）写，每个工具只说「什么时候用、准备什么文件、三步怎么点、出来什么」。
+>
 > **不想下载？** 直接在这儿试：**<https://lee2277-t.github.io/awesome-lee2277/>**
 > （同一份代码，纯前端，表格只在浏览器里读）
 
@@ -43,6 +46,9 @@
 
 **六件工具，一个入口：<https://lee2277-t.github.io/awesome-lee2277/>**
 
+**没头绪就先读这份：[审计实习第一天：6 个离线工具 30 分钟上手](docs/audit-toolbox-30min.md)**
+—— 按真实工作顺序（抽凭 → 截止 → 勾稽 → 底稿 → 函证 → 对账）排的 30 分钟路线，每个工具写清「什么时候用、准备什么文件、三步怎么点、输出什么、容易踩的坑」，还带 6 张真操作 GIF。
+
 审计实习最费时间的六件事，各有一个工具。在线试用，或下载 ZIP 双击打开；不装软件、不联网、客户数据不出本机。
 
 | 工具 | 场景 | 在线试用 | 下载 |
@@ -54,8 +60,8 @@
 | [函证助手](https://github.com/Lee2277-t/confirmation-letter) | 从往来余额表生成函证控制表和询证函 | [试用](https://lee2277-t.github.io/confirmation-letter/) | [ZIP](https://github.com/Lee2277-t/confirmation-letter/releases/latest) |
 | [双边对账工具](https://github.com/Lee2277-t/audit-reconciliation-desk) | 应收、应付逐家核对净额；容差核销、差异分析、导出底稿 | [试用](https://lee2277-t.github.io/audit-reconciliation-desk/) | [桌面版](https://github.com/Lee2277-t/audit-reconciliation-desk/releases/tag/v1.0.1) |
 
-**一次下齐**：[审计工具包 v1.0（audit-toolbox-v1.0.zip）](https://github.com/Lee2277-t/awesome-lee2277/releases/tag/v1.0-toolbox)
-——6 个工具 + 一份使用说明，解压双击 `index.html` 即用，断网也能跑。
+**一次下齐**：[审计工具包 v1.1（audit-toolbox-v1.1.zip）](https://github.com/Lee2277-t/awesome-lee2277/releases/tag/v1.1-toolbox)
+——6 个工具 + 各工具示例数据 + 一页使用说明，解压双击 `index.html` 即用，断网也能跑。
 
 ![底稿填充助手](docs/workpaper.png)
 

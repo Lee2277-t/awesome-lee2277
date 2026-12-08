@@ -17,6 +17,13 @@
   .bundle { background:#eff6ff; border:1px solid #bfdbfe; border-radius:12px; padding:15px 20px; margin:0 0 34px; display:flex; justify-content:space-between; gap:14px; align-items:center; flex-wrap:wrap; font-size:15px; }
   .bundle b { color:#1e40af; }
   .bundle a { color:var(--accent); font-weight:600; text-decoration:none; }
+  .start { display:flex; justify-content:space-between; gap:18px; align-items:center; flex-wrap:wrap;
+           background:#fff; border:1px solid #d1fae5; border-left:4px solid #059669; border-radius:12px;
+           padding:18px 22px; margin:0 0 30px; }
+  .start-txt { flex:1 1 460px; }
+  .start-txt b { display:block; font-size:17px; color:#065f46; margin-bottom:4px; }
+  .start-txt span { color:#4b5563; font-size:14.5px; }
+  .start a.btn { background:#059669; }
   .card { background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; margin-bottom:22px; display:grid; grid-template-columns:1fr 1fr; gap:0; }
   .card .txt { padding:26px 28px; }
   .card .shot { background:#eef1f5; border-left:1px solid var(--line); overflow:hidden; max-height:340px; }
@@ -52,8 +59,16 @@
   </div>
 
   <div class="bundle">
-    <span><b>一次下齐：审计工具包 v1.0</b>　6 个工具 + 一份使用说明，解压双击即用</span>
-    <a href="https://github.com/Lee2277-t/awesome-lee2277/releases/tag/v1.0-toolbox">下载 audit-toolbox-v1.0.zip →</a>
+    <span><b>一次下齐：审计工具包 v1.1</b>　6 个工具 + 各自示例数据 + 一页使用说明，解压双击即用</span>
+    <a href="https://github.com/Lee2277-t/awesome-lee2277/releases/tag/v1.1-toolbox">下载 audit-toolbox-v1.1.zip →</a>
+  </div>
+
+  <div class="start">
+    <div class="start-txt">
+      <b>第一次用？先花 30 分钟走一遍。</b>
+      <span>按现场真实顺序排的路线：抽凭 → 截止 → 勾稽 → 填底稿 → 函证 → 对账。每个工具只讲四件事：什么时候用、准备什么文件、三步怎么点、出来什么，附最容易踩的坑。</span>
+    </div>
+    <a class="btn primary" href="docs/audit-toolbox-30min.md">打开《30 分钟上手》→</a>
   </div>
 
   <div class="card">
