@@ -147,3 +147,19 @@ dsh plugin add <仓库地址>
 这些工具都是先有具体问题、再有代码的：对账对到半夜、交付包解压出来是乱码、中文字体 9 MB 拖垮首屏、小程序因为隐私声明被驳回。写下来是为了下次不用重来一遍。
 
 License: [MIT](LICENSE)
+
+
+---
+
+## 2026-12-09 新增
+
+| 仓库 | 说明 |
+|---|---|
+| [skill-value-eval](https://github.com/Lee2277-t/skill-value-eval) | 技能价值评测：五类加权静态指标 + 真实召回试验 |
+| [skill-library-health](https://github.com/Lee2277-t/skill-library-health) | 技能库体检：frontmatter、重复、断链，出离线看板 |
+| [kb-doctor](https://github.com/Lee2277-t/kb-doctor) | Markdown 知识库体检：断链、孤立页、重复段落 + 单文件检索站 |
+| [dsh-tool-gate](https://github.com/Lee2277-t/dsh-tool-gate) | 会话级工具门控：用不到的工具有需要时再放出来 |
+| [dsh-ocr-light](https://github.com/Lee2277-t/dsh-ocr-light) | 本地离线 OCR（PP-OCRv6）：ocr_image / ocr_pdf / ocr_status |
+| [dsh-subagent-bridge](https://github.com/Lee2277-t/dsh-subagent-bridge) | Codex / Claude Code 与 DSH 互相派活（上游镜像，非本人作品） |
+
+> 另外两个 fork 不计入索引：[dsh-market](https://github.com/Lee2277-t/dsh-market) 与 [awesome-dsh-plugin](https://github.com/Lee2277-t/awesome-dsh-plugin) 均为上游副本，不是本人作品。
