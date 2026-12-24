@@ -163,3 +163,14 @@ License: [MIT](LICENSE)
 | [dsh-subagent-bridge](https://github.com/Lee2277-t/dsh-subagent-bridge) | Codex / Claude Code 与 DSH 互相派活（上游镜像，非本人作品） |
 
 > 另外两个 fork 不计入索引：[dsh-market](https://github.com/Lee2277-t/dsh-market) 与 [awesome-dsh-plugin](https://github.com/Lee2277-t/awesome-dsh-plugin) 均为上游副本，不是本人作品。
+
+## 2026-12-13 ~ 12-22 新增
+
+| 仓库 | 说明 |
+|---|---|
+| [dsh-project-tools](https://github.com/Lee2277-t/dsh-project-tools) | 用一份 `tools.json` 把本机既有项目注册成 DSH 工具（`project_list` / `project_run`） |
+| [workpaper-quickfill](https://github.com/Lee2277-t/workpaper-quickfill) | Word 与 Excel 审计底稿批量填写与公式预检（与单页 HTML 版 `workpaper-filler` 互补） |
+| [workpaper-verifier](https://github.com/Lee2277-t/workpaper-verifier) | 底稿自动验收门禁：公式保真、错误值、SUM 截断、占位符、旧年份与勾稽核平 |
+| [bank-statement-extractor](https://github.com/Lee2277-t/bank-statement-extractor) | 银行对账单自动识别：离线扫描 PDF 提取账号与期末余额并导出发函清单 |
+| [bank-confirmation-tool](https://github.com/Lee2277-t/bank-confirmation-tool) | 银行询证函批量生成：从发函清单生成标准《银行询证函（格式一）》Word/PDF |
+| [word-batch-generator](https://github.com/Lee2277-t/word-batch-generator) | Word 模板批量生成：按 Excel 清单保留原格式批量替换、合并打印、转 PDF |
