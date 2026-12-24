@@ -53,7 +53,7 @@
 
 | 工具 | 场景 | 在线试用 | 下载 |
 |---|---|---|---|
-| [底稿填充助手](https://github.com/Lee2277-t/workpaper-filler) | 序时账按客户汇总，填进底稿明细表，**公式一行不动**；填之前先告诉你填第几行到第几行 | [试用](https://lee2277-t.github.io/workpaper-filler/) | [ZIP](https://github.com/Lee2277-t/workpaper-filler/releases/latest) |
+| [底稿填充助手 v0.9.2](https://github.com/Lee2277-t/workpaper-filler/releases/latest) | 序时账按客户汇总，填进底稿明细表，**公式一行不动**；填之前先告诉你填第几行到第几行（支持 `/excel/fill-batch` 批量保真） | [试用](https://lee2277-t.github.io/workpaper-filler/) | [ZIP](https://github.com/Lee2277-t/workpaper-filler/releases/latest) |
 | [勾稽助手](https://github.com/Lee2277-t/gouji-reconciler) | 明细表 → 科目余额表 → 试算表三级勾稽，差异、未映射科目、单边项目逐项列出 | [试用](https://lee2277-t.github.io/gouji-reconciler/) | [ZIP](https://github.com/Lee2277-t/gouji-reconciler/releases/latest) |
 | [抽凭助手](https://github.com/Lee2277-t/vouching-sampler) | 认表、抽样、生成抽凭表、回录评估，一条流水线 | [试用](https://lee2277-t.github.io/vouching-sampler/) | [ZIP](https://github.com/Lee2277-t/vouching-sampler/releases/latest) |
 | [截止测试助手](https://github.com/Lee2277-t/cutoff-tester) | 按资产负债表日切分单据流水，生成截止测试底稿 | [试用](https://lee2277-t.github.io/cutoff-tester/) | [ZIP](https://github.com/Lee2277-t/cutoff-tester/releases/latest) |
@@ -169,8 +169,8 @@ License: [MIT](LICENSE)
 | 仓库 | 说明 |
 |---|---|
 | [dsh-project-tools](https://github.com/Lee2277-t/dsh-project-tools) | 用一份 `tools.json` 把本机既有项目注册成 DSH 工具（`project_list` / `project_run`） |
-| [workpaper-quickfill](https://github.com/Lee2277-t/workpaper-quickfill) | Word 与 Excel 审计底稿批量填写与公式预检（与单页 HTML 版 `workpaper-filler` 互补） |
-| [workpaper-verifier](https://github.com/Lee2277-t/workpaper-verifier) | 底稿自动验收门禁：公式保真、错误值、SUM 截断、占位符、旧年份与勾稽核平 |
+| [workpaper-quickfill v0.2.0](https://github.com/Lee2277-t/workpaper-quickfill/releases/latest) | Word 与 Excel 审计底稿批量填写、配置草稿、EQ 辅助与零金额留空（与单页 HTML 版 `workpaper-filler` 互补） |
+| [workpaper-verifier v1.1.0](https://github.com/Lee2277-t/workpaper-verifier/releases/latest) | 底稿自动验收门禁：公式保真、错误值、SUM 截断、占位符、旧年份、勾稽核平与 EQ 扫描件校验 |
 | [bank-statement-extractor](https://github.com/Lee2277-t/bank-statement-extractor) | 银行对账单自动识别：离线扫描 PDF 提取账号与期末余额并导出发函清单 |
 | [bank-confirmation-tool](https://github.com/Lee2277-t/bank-confirmation-tool) | 银行询证函批量生成：从发函清单生成标准《银行询证函（格式一）》Word/PDF |
 | [word-batch-generator](https://github.com/Lee2277-t/word-batch-generator) | Word 模板批量生成：按 Excel 清单保留原格式批量替换、合并打印、转 PDF |
