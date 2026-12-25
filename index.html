@@ -153,17 +153,20 @@
     <div class="shot"><img src="docs/desk.png" alt="双边对账工具界面"></div>
   </div>
 
-  <h2 class="sec">也给 AI agent 用的 DSH 插件</h2>
+  <h2 class="sec">全宿主通用 MCP 工具 &amp; DSH 插件</h2>
   <div class="plugs">
-    <p>同一批仓库里还有 8 个 DeepSeek Harness 插件，装上就能在 Harness 里直接调用，无需另开窗口。</p>
+    <p>这 10 个工具已全部内置零依赖 stdio MCP 服务（<code>bin/mcp-server.mjs</code> + <code>server.json</code>），可直接接入 Antigravity、Claude Code、Codex、Cursor、OpenCode、Windsurf、Cline 与 DeepSeek Harness；9 个原无星 <code>dsh-*</code> 仓库已去掉前缀，有星的 <code>dsh-ocr-light</code>（⭐2）保留原名，全部旧链接与 npm 包名均保持兼容。</p>
     <ul>
-      <li><a href="https://github.com/Lee2277-t/dsh-skill-index">dsh-skill-index</a> — 用关键词检索本机技能库，先给 300 token 摘要</li>
-      <li><a href="https://github.com/Lee2277-t/dsh-repo-audit">dsh-repo-audit</a> — 项目公开前体检：凭据泄漏、本机路径、缺 LICENSE</li>
-      <li><a href="https://github.com/Lee2277-t/dsh-miniapp-audit">dsh-miniapp-audit</a> — 小程序提审前自查：隐私接口、包体积</li>
-      <li><a href="https://github.com/Lee2277-t/dsh-zip-verify">dsh-zip-verify</a> — 交付包 CRC 校验、逐文件对账、中文名编码</li>
-      <li><a href="https://github.com/Lee2277-t/dsh-aigc-label">dsh-aigc-label</a> — 给 docx/xlsx/pptx 写入与查验 AIGC 隐式标识</li>
-      <li><a href="https://github.com/Lee2277-t/dsh-font-subset">dsh-font-subset</a> — 按页面实际用到的字裁剪字体，缺字先报出来</li>
-      <li><a href="https://github.com/Lee2277-t/dsh-resolve">dsh-resolve</a> — 生成可导入 DaVinci Resolve 的 .fcpxml</li>
+      <li><a href="https://github.com/Lee2277-t/dsh-ocr-light">dsh-ocr-light v0.5.0</a> — 本地离线 OCR（PP-OCRv6），零额度（⭐2）</li>
+      <li><a href="https://github.com/Lee2277-t/skill-index">skill-index v1.7.0</a> — 检索本机技能库，先给 300 token 摘要</li>
+      <li><a href="https://github.com/Lee2277-t/repo-audit">repo-audit v1.2.0</a> — 发布前体检：凭据、高熵、基线与 SARIF</li>
+      <li><a href="https://github.com/Lee2277-t/miniapp-audit">miniapp-audit v1.2.0</a> — 小程序提审前自查：隐私接口、包体积</li>
+      <li><a href="https://github.com/Lee2277-t/aigc-label">aigc-label v1.5.0</a> — docx/xlsx/pptx AIGC 隐式标识与 17 项体检</li>
+      <li><a href="https://github.com/Lee2277-t/zip-verify">zip-verify v1.1.0</a> — 交付包 CRC 校验、逐文件对账、中文名编码</li>
+      <li><a href="https://github.com/Lee2277-t/font-subset">font-subset v1.1.0</a> — 按页面实际用字裁剪字体，零依赖报缺字</li>
+      <li><a href="https://github.com/Lee2277-t/project-tools">project-tools v0.2.0</a> — 用 tools.json 把本机 CLI 注册成 Agent 工具</li>
+      <li><a href="https://github.com/Lee2277-t/tool-gate">tool-gate v0.4.0</a> — 会话级单调工具门控，省 schema token</li>
+      <li><a href="https://github.com/Lee2277-t/resolve">resolve v0.3.0</a> — 生成可导入 DaVinci Resolve 的 .fcpxml</li>
       <li><a href="https://github.com/Lee2277-t/pbip-forge">pbip-forge</a> — 直接生成完整的 Power BI 工程（.pbip）</li>
     </ul>
   </div>
