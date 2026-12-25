@@ -25,17 +25,17 @@
 | 在 DaVinci Resolve 导入 Agent 生成的时间线 | [dsh-resolve 时间线示例](https://github.com/Lee2277-t/dsh-resolve/releases/tag/demo-v1) |
 | 用虚构账表试一遍应收应付核对 | [双边对账工具的示例步骤](https://github.com/Lee2277-t/audit-reconciliation-desk#用示例账表试一次) |
 
-## DeepSeek Harness 插件
+## 全宿主 MCP 工具与 DeepSeek Harness 插件
 
-装上就能在 Harness 里直接调用，无需另开窗口。
+已适配通用 stdio MCP 的仓库可直接接入 Antigravity / Claude Code / Codex / Cursor / OpenCode / Windsurf / Cline / DSH；原无星 `dsh-*` 仓库已去掉前缀并保留原 npm 包名与 GitHub 301 重定向。
 
 | 仓库 | 解决什么问题 |
 |---|---|
 | [dsh-skill-index](https://github.com/Lee2277-t/dsh-skill-index) | 技能多到塞不进系统提示时，用关键词检索本机技能库。先给约 300 token 的摘要，确定要用才读全文 |
-| [dsh-repo-audit](https://github.com/Lee2277-t/dsh-repo-audit) | 项目公开前体检：凭据特征、泄漏的本机路径、缺 README/LICENSE、过大文件，逐条给行号 |
-| [dsh-miniapp-audit](https://github.com/Lee2277-t/dsh-miniapp-audit) | 微信小程序提审前自查：隐私接口、`requiredPrivateInfos` 缺项、静默失败点、包体积 |
+| [repo-audit v1.2.0](https://github.com/Lee2277-t/repo-audit) | **全宿主 MCP / CLI / pre-commit**：项目公开前体检，凭据特征、高熵候选、本机路径、基线与 SARIF 2.1.0 |
+| [miniapp-audit v1.2.0](https://github.com/Lee2277-t/miniapp-audit) | **全宿主 MCP**：微信小程序提审前自查，隐私接口、`requiredPrivateInfos` 缺项、静默失败点、包体积 |
 | [dsh-zip-verify](https://github.com/Lee2277-t/dsh-zip-verify) | 交付包真能原样还原吗：逐条目 CRC 校验、与源目录逐文件对账、中文名编码风险 |
-| [dsh-aigc-label](https://github.com/Lee2277-t/dsh-aigc-label) | 给 docx/xlsx/pptx 写入与查验 AIGC 隐式标识（`docProps/custom.xml`） |
+| [aigc-label v1.5.0](https://github.com/Lee2277-t/aigc-label) | **全宿主 MCP / CLI / Action**：给 docx/xlsx/pptx 写入、查验 AIGC 隐式标识（`docProps/custom.xml`）并做 17 项体检 |
 | [dsh-font-subset](https://github.com/Lee2277-t/dsh-font-subset) | 按页面实际用到的字裁剪字体；缺字在变成豆腐块之前就报出来 |
 | [dsh-resolve](https://github.com/Lee2277-t/dsh-resolve) | 用一份声明式的剪辑清单生成可导入 DaVinci Resolve 的 `.fcpxml` |
 | [pbip-forge](https://github.com/Lee2277-t/pbip-forge) | 直接生成完整的 Power BI 工程（`.pbip`）：TMDL 模型、DAX 度量、PBIR 页面 |
@@ -157,9 +157,9 @@ License: [MIT](LICENSE)
 |---|---|
 | [skill-value-eval](https://github.com/Lee2277-t/skill-value-eval) | 技能价值评测：五类加权静态指标 + 真实召回试验 |
 | [skill-library-health](https://github.com/Lee2277-t/skill-library-health) | 技能库体检：frontmatter、重复、断链，出离线看板 |
-| [kb-doctor](https://github.com/Lee2277-t/kb-doctor) | Markdown 知识库体检：断链、孤立页、重复段落 + 单文件检索站 |
-| [dsh-tool-gate](https://github.com/Lee2277-t/dsh-tool-gate) | 会话级工具门控：用不到的工具有需要时再放出来 |
-| [dsh-ocr-light](https://github.com/Lee2277-t/dsh-ocr-light) | 本地离线 OCR（PP-OCRv6）：ocr_image / ocr_pdf / ocr_status |
+| [kb-doctor v1.2.0](https://github.com/Lee2277-t/kb-doctor/releases/latest) | Markdown 知识库体检：断链、孤立页、重复段落 + SARIF / pre-commit + 单文件检索站 |
+| [tool-gate v0.4.0](https://github.com/Lee2277-t/tool-gate) | **全宿主 MCP / JS 引擎 / DSH 插件**：会话级单调工具门控，用不到的工具有需要时再放出来 |
+| [dsh-ocr-light v0.5.0](https://github.com/Lee2277-t/dsh-ocr-light) | **全宿主 MCP / DSH 插件**（⭐2）：本地离线 OCR（PP-OCRv6）：`ocr_image` / `ocr_pdf` / `ocr_status` |
 | [dsh-subagent-bridge](https://github.com/Lee2277-t/dsh-subagent-bridge) | Codex / Claude Code 与 DSH 互相派活（上游镜像，非本人作品） |
 
 > 另外两个 fork 不计入索引：[dsh-market](https://github.com/Lee2277-t/dsh-market) 与 [awesome-dsh-plugin](https://github.com/Lee2277-t/awesome-dsh-plugin) 均为上游副本，不是本人作品。
@@ -168,9 +168,9 @@ License: [MIT](LICENSE)
 
 | 仓库 | 说明 |
 |---|---|
-| [dsh-project-tools](https://github.com/Lee2277-t/dsh-project-tools) | 用一份 `tools.json` 把本机既有项目注册成 DSH 工具（`project_list` / `project_run`） |
-| [workpaper-quickfill v0.2.0](https://github.com/Lee2277-t/workpaper-quickfill/releases/latest) | Word 与 Excel 审计底稿批量填写、配置草稿、EQ 辅助与零金额留空（与单页 HTML 版 `workpaper-filler` 互补） |
-| [workpaper-verifier v1.1.0](https://github.com/Lee2277-t/workpaper-verifier/releases/latest) | 底稿自动验收门禁：公式保真、错误值、SUM 截断、占位符、旧年份、勾稽核平与 EQ 扫描件校验 |
+| [project-tools v0.2.0](https://github.com/Lee2277-t/project-tools) | **全宿主 MCP / DSH 插件**：用一份 `tools.json` 把本机既有项目注册成 Agent 工具（`project_list` / `project_run`） |
+| [workpaper-quickfill v0.2.1](https://github.com/Lee2277-t/workpaper-quickfill/releases/latest) | Word 与 Excel 审计底稿批量填写、配置草稿、EQ 辅助、卫生/SARIF 透传与零金额留空（与单页 HTML 版 `workpaper-filler` 互补） |
+| [workpaper-verifier v1.2.0](https://github.com/Lee2277-t/workpaper-verifier/releases/latest) | 底稿自动验收门禁：公式保真、循环引用/硬编码等卫生检查（`--check-hygiene`）、SARIF 2.1.0、错误值、SUM 截断、占位符、旧年份、勾稽核平与 EQ 扫描件校验 |
 | [bank-statement-extractor](https://github.com/Lee2277-t/bank-statement-extractor) | 银行对账单自动识别：离线扫描 PDF 提取账号与期末余额并导出发函清单 |
 | [bank-confirmation-tool](https://github.com/Lee2277-t/bank-confirmation-tool) | 银行询证函批量生成：从发函清单生成标准《银行询证函（格式一）》Word/PDF |
 | [word-batch-generator](https://github.com/Lee2277-t/word-batch-generator) | Word 模板批量生成：按 Excel 清单保留原格式批量替换、合并打印、转 PDF |
