@@ -22,22 +22,22 @@
 | 你想做什么 | 可以先打开什么 |
 |---|---|
 | 在 Power BI Desktop 查看 Agent 生成的报表 | [PBIP Forge 销售仪表板示例](https://github.com/Lee2277-t/pbip-forge/releases/tag/demo-v1) |
-| 在 DaVinci Resolve 导入 Agent 生成的时间线 | [dsh-resolve 时间线示例](https://github.com/Lee2277-t/dsh-resolve/releases/tag/demo-v1) |
+| 在 DaVinci Resolve 导入 Agent 生成的时间线 | [resolve 时间线示例](https://github.com/Lee2277-t/resolve/releases/tag/demo-v1) |
 | 用虚构账表试一遍应收应付核对 | [双边对账工具的示例步骤](https://github.com/Lee2277-t/audit-reconciliation-desk#用示例账表试一次) |
 
 ## 全宿主 MCP 工具与 DeepSeek Harness 插件
 
-已适配通用 stdio MCP 的仓库可直接接入 Antigravity / Claude Code / Codex / Cursor / OpenCode / Windsurf / Cline / DSH；原无星 `dsh-*` 仓库已去掉前缀并保留原 npm 包名与 GitHub 301 重定向。
+10 个插件/工具仓库已**全部**适配通用 stdio MCP（可直接接入 Antigravity / Claude Code / Codex / Cursor / OpenCode / Windsurf / Cline / DSH）；9 个原无星 `dsh-*` 仓库已去掉前缀并保留原 npm 包名与 GitHub 301 重定向，有星的 `dsh-ocr-light`（⭐2）保留原名。
 
 | 仓库 | 解决什么问题 |
 |---|---|
-| [dsh-skill-index](https://github.com/Lee2277-t/dsh-skill-index) | 技能多到塞不进系统提示时，用关键词检索本机技能库。先给约 300 token 的摘要，确定要用才读全文 |
+| [skill-index v1.7.0](https://github.com/Lee2277-t/skill-index) | **全宿主 MCP / JS 引擎**：技能多到塞不进系统提示时，用关键词检索本机技能库，先给约 300 token 摘要，确定要用才读全文 |
 | [repo-audit v1.2.0](https://github.com/Lee2277-t/repo-audit) | **全宿主 MCP / CLI / pre-commit**：项目公开前体检，凭据特征、高熵候选、本机路径、基线与 SARIF 2.1.0 |
 | [miniapp-audit v1.2.0](https://github.com/Lee2277-t/miniapp-audit) | **全宿主 MCP**：微信小程序提审前自查，隐私接口、`requiredPrivateInfos` 缺项、静默失败点、包体积 |
-| [dsh-zip-verify](https://github.com/Lee2277-t/dsh-zip-verify) | 交付包真能原样还原吗：逐条目 CRC 校验、与源目录逐文件对账、中文名编码风险 |
+| [zip-verify v1.1.0](https://github.com/Lee2277-t/zip-verify) | **全宿主 MCP / JS 库**：交付包真能原样还原吗：逐条目 CRC 校验、与源目录逐文件对账、中文名编码风险 |
 | [aigc-label v1.5.0](https://github.com/Lee2277-t/aigc-label) | **全宿主 MCP / CLI / Action**：给 docx/xlsx/pptx 写入、查验 AIGC 隐式标识（`docProps/custom.xml`）并做 17 项体检 |
-| [dsh-font-subset](https://github.com/Lee2277-t/dsh-font-subset) | 按页面实际用到的字裁剪字体；缺字在变成豆腐块之前就报出来 |
-| [dsh-resolve](https://github.com/Lee2277-t/dsh-resolve) | 用一份声明式的剪辑清单生成可导入 DaVinci Resolve 的 `.fcpxml` |
+| [font-subset v1.1.0](https://github.com/Lee2277-t/font-subset) | **全宿主 MCP / JS 库**：按页面实际用到的字裁剪字体；零依赖直读 `cmap` 报缺字 |
+| [resolve v0.3.0](https://github.com/Lee2277-t/resolve) | **全宿主 MCP / JS 库**：用一份声明式剪辑清单生成可导入 DaVinci Resolve 的 `.fcpxml`（含 Studio/免费版桥接） |
 | [pbip-forge](https://github.com/Lee2277-t/pbip-forge) | 直接生成完整的 Power BI 工程（`.pbip`）：TMDL 模型、DAX 度量、PBIR 页面 |
 
 前六个已提交到 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 目录，通过审核即可在目录里搜到。
@@ -119,7 +119,7 @@
 | [skill-hub](https://github.com/Lee2277-t/skill-hub) | 把散落各处的技能收拢成一份可检索索引，写进 `AGENTS.md` 让 DSH / Codex / Claude 自动看见 |
 | [skill-library](https://github.com/Lee2277-t/skill-library) | 本机技能库本体：106 个技能目录、14 个分类，可路径读取 |
 
-技能库本身也已公开：[skill-library](https://github.com/Lee2277-t/skill-library)（106 个技能目录、14 个分类，合集子技能算上共 180 个 `SKILL.md`）；按需检索见 `dsh-skill-index`。
+技能库本身也已公开：[skill-library](https://github.com/Lee2277-t/skill-library)（106 个技能目录、14 个分类，合集子技能算上共 180 个 `SKILL.md`）；按需检索见 `skill-index`。
 
 ## 其他
 
