@@ -21,7 +21,7 @@
 - `tool-gate` (v0.4.0, monotonic tool gating): https://github.com/Lee2277-t/tool-gate
 - `resolve` (v0.3.0, DaVinci Resolve FCPXML/bridge): https://github.com/Lee2277-t/resolve
 - `pbip-forge` (v1.3.0, Power BI `.pbip` generator): https://github.com/Lee2277-t/pbip-forge
-- `mediakit` (v0.1.5, video/audio/subtitle MCP): https://github.com/Lee2277-t/mediakit
+- `mediakit` (v0.1.4 latest release; main 0.1.5 pending PyPI publish): https://github.com/Lee2277-t/mediakit
 
 ## Offline Audit & Document Tools
 
