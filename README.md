@@ -160,7 +160,7 @@ License: [MIT](LICENSE)
 | [skill-value-eval](https://github.com/Lee2277-t/skill-value-eval) | 技能价值评测：五类加权静态指标 + 真实召回试验 |
 | [skill-library-health](https://github.com/Lee2277-t/skill-library-health) | 技能库体检：frontmatter、重复、断链，出离线看板 |
 | [kb-doctor v1.2.0](https://github.com/Lee2277-t/kb-doctor/releases/latest) | Markdown 知识库体检：断链、孤立页、重复段落 + SARIF / pre-commit + 单文件检索站 |
-| [tool-gate v0.4.0](https://github.com/Lee2277-t/tool-gate) | **全宿主 MCP / JS 引擎 / DSH 插件**：会话级单调工具门控，用不到的工具有需要时再放出来 |
+| [tool-gate v0.4.1](https://github.com/Lee2277-t/tool-gate) | **全宿主 MCP / JS 引擎 / DSH 插件**：会话级单调工具门控，用不到的工具有需要时再放出来 |
 | [dsh-ocr-light v0.5.0](https://github.com/Lee2277-t/dsh-ocr-light) | **全宿主 MCP / DSH 插件**（⭐2）：本地离线 OCR（PP-OCRv6）：`ocr_image` / `ocr_pdf` / `ocr_status` |
 | [dsh-subagent-bridge](https://github.com/Lee2277-t/dsh-subagent-bridge) | Codex / Claude Code 与 DSH 互相派活（上游镜像，非本人作品） |
 
