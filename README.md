@@ -60,8 +60,10 @@
 | [函证助手](https://github.com/Lee2277-t/confirmation-letter) | 从往来余额表生成函证控制表和询证函 | [试用](https://lee2277-t.github.io/confirmation-letter/) | [ZIP](https://github.com/Lee2277-t/confirmation-letter/releases/latest) |
 | [双边对账工具](https://github.com/Lee2277-t/audit-reconciliation-desk) | 应收、应付逐家核对净额；容差核销、差异分析、导出底稿 | [试用](https://lee2277-t.github.io/audit-reconciliation-desk/) | [桌面版](https://github.com/Lee2277-t/audit-reconciliation-desk/releases/tag/v1.0.1) |
 
-**一次下齐**：[审计工具包 v1.1（audit-toolbox-v1.1.zip）](https://github.com/Lee2277-t/awesome-lee2277/releases/tag/v1.1-toolbox)
-——6 个工具 + 各工具示例数据 + 一页使用说明，解压双击 `index.html` 即用，断网也能跑。
+**一次下齐**：[审计工具包 v1.2（audit-toolbox-v1.2.zip）](https://github.com/Lee2277-t/awesome-lee2277/releases/tag/v1.2-toolbox)
+——6 个工具（含 `workpaper-filler v0.9.2`）+ 离线启动页 + 各工具示例数据 + 一页使用说明，解压双击 `index.html` 即用，断网也能跑。
+
+**全宿主 MCP 一键配置**：<https://lee2277-t.github.io/awesome-lee2277/mcp-config.html>（勾选 12 个 MCP 工具，生成 Antigravity / Claude Code / Cursor / Windsurf / OpenCode / Codex 配置）
 
 ![底稿填充助手](docs/workpaper.png)
 

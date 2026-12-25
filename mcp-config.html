@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全宿主 MCP 配置生成器 · awesome-lee2277</title>
+<meta name="description" content="勾选需要的开源 MCP 工具，一键生成 Antigravity、Claude Code、Cursor、Windsurf、OpenCode 与 Codex 可直接粘贴的 MCP 配置。">
+<style>
+  :root { --ink:#1d2129; --muted:#6b7280; --line:#e5e7eb; --accent:#2563eb; --bg:#f7f8fa; --card:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:1060px; margin:0 auto; padding:40px 20px 72px; }
+  a { color:var(--accent); text-decoration:none; }
+  .back { font-size:14px; display:inline-block; margin-bottom:12px; }
+  h1 { margin:0 0 6px; font-size:30px; }
+  .lead { color:var(--muted); margin:0 0 24px; }
+  .layout { display:grid; grid-template-columns:1.05fr 1fr; gap:20px; align-items:start; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px; }
+  .controls { display:grid; gap:12px; margin-bottom:16px; }
+  label.fld { display:block; font-size:13px; color:#374151; font-weight:600; margin-bottom:4px; }
+  input[type=text], select { width:100%; padding:8px 11px; border:1px solid #d1d5db; border-radius:8px; font:14px ui-monospace,SFMono-Regular,Consolas,monospace; }
+  .host-tabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+  .host-tabs button { padding:6px 12px; border:1px solid var(--line); border-radius:8px; background:#f9fafb; color:#374151; cursor:pointer; font-size:13px; font-weight:600; }
+  .host-tabs button.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .tools-list { display:grid; gap:8px; max-height:540px; overflow:auto; padding-right:4px; }
+  .item { display:flex; gap:10px; align-items:flex-start; border:1px solid var(--line); border-radius:10px; padding:10px 12px; cursor:pointer; }
+  .item:hover { border-color:#93c5fd; background:#f8fbff; }
+  .item input { margin-top:4px; }
+  .item b { font-size:14px; }
+  .tag { display:inline-block; font-size:11px; background:#eff6ff; color:#1d4ed8; padding:1px 7px; border-radius:999px; margin-left:6px; }
+  .desc { font-size:12.5px; color:var(--muted); }
+  .bar { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+  .btn { padding:7px 14px; border:0; border-radius:8px; background:var(--accent); color:#fff; font-weight:600; font-size:13px; cursor:pointer; }
+  .btn.ghost { background:#fff; color:#374151; border:1px solid #d1d5db; }
+  pre { margin:0; padding:14px; background:#0f172a; color:#e2e8f0; border-radius:10px; overflow:auto; max-height:500px; font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace; }
+  .hint { margin-top:10px; font-size:12.5px; color:var(--muted); }
+  .ok { color:#059669; font-weight:600; }
+  @media (max-width:860px) { .layout { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← 返回审计工具包与总览页</a>
+  <h1>全宿主 MCP 配置生成器</h1>
+  <p class="lead">覆盖 12 个支持 stdio MCP 的开源工具（10 个原 DSH 插件 + <code>pbip-forge</code> + <code>mediakit</code>）。勾选需要启用的工具，一键复制配置到你的 AI 宿主。</p>
+
+  <div class="layout">
+    <div class="panel">
+      <div class="controls">
+        <div>
+          <label class="fld" for="baseDir">本机克隆根目录（所有仓库放在这个目录下）</label>
+          <input id="baseDir" type="text" value="/path/to/tools">
+        </div>
+        <div>
+          <label class="fld" for="skillsDir">技能库目录（仅 skill-index 使用，可选）</label>
+          <input id="skillsDir" type="text" value="/path/to/skills">
+        </div>
+        <div>
+          <label class="fld" for="registryPath">tools.json 路径（仅 project-tools 使用，可选）</label>
+          <input id="registryPath" type="text" value="/path/to/tools.json">
+        </div>
+      </div>
+      <div class="bar">
+        <span style="font-size:13px;font-weight:600;">选择工具（<span id="selCount">0</span> / 12）</span>
+        <span>
+          <button class="btn ghost" id="btnAll" type="button">全选</button>
+          <button class="btn ghost" id="btnNone" type="button">清空</button>
+        </span>
+      </div>
+      <div class="tools-list" id="toolsList"></div>
+    </div>
+
+    <div class="panel">
+      <div class="host-tabs" id="hostTabs"></div>
+      <div class="bar">
+        <span id="fileHint" style="font-size:12.5px;color:var(--muted);"></span>
+        <span>
+          <button class="btn ghost" id="btnDownload" type="button">下载文件</button>
+          <button class="btn" id="btnCopy" type="button">复制配置</button>
+        </span>
+      </div>
+      <pre id="output"></pre>
+      <div class="hint" id="status">全部配置在浏览器本地生成，不会联网。Node 工具需 Node.js 20+（<code>dsh-ocr-light</code> 需 22.19+/24+）；<code>mediakit</code> 需 Python 3.10+。</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SERVERS = [
+  { id: 'skill-index', ver: 'v1.7.0', badge: '零依赖', desc: '本机 SKILL.md 技能库检索、300-token digest、使用台账', repo: 'skill-index', cmd: 'node', args: (b, s) => [join(b, 'skill-index/bin/mcp-server.mjs'), '--roots', s], on: true },
+  { id: 'repo-audit', ver: 'v1.2.0', badge: '零依赖', desc: '发布前体检：凭据泄漏、高熵、基线与 SARIF 2.1.0', repo: 'repo-audit', cmd: 'node', args: (b) => [join(b, 'repo-audit/bin/mcp-server.mjs')], on: true },
+  { id: 'aigc-label', ver: 'v1.5.0', badge: '零依赖', desc: 'docx/xlsx/pptx AIGC 隐式标识读写与 17 项体检', repo: 'aigc-label', cmd: 'node', args: (b) => [join(b, 'aigc-label/bin/mcp-server.mjs')], on: true },
+  { id: 'miniapp-audit', ver: 'v1.2.0', badge: '零依赖', desc: '微信小程序提审前自查：隐私接口、授权链路、包体积', repo: 'miniapp-audit', cmd: 'node', args: (b) => [join(b, 'miniapp-audit/bin/mcp-server.mjs')], on: false },
+  { id: 'zip-verify', ver: 'v1.1.0', badge: '零依赖', desc: '交付包 CRC32 校验、源目录哈希对账与中文编码风险', repo: 'zip-verify', cmd: 'node', args: (b) => [join(b, 'zip-verify/bin/mcp-server.mjs')], on: false },
+  { id: 'font-subset', ver: 'v1.1.0', badge: 'cmap 零依赖', desc: '字体缺字检查（零依赖）与 woff2/woff/ttf 按需裁剪', repo: 'font-subset', cmd: 'node', args: (b) => [join(b, 'font-subset/bin/mcp-server.mjs')], on: false },
+  { id: 'project-tools', ver: 'v0.2.0', badge: '零依赖', desc: '用 tools.json 白名单把本机 CLI 注册成 Agent 工具', repo: 'project-tools', cmd: 'node', args: (b, _s, r) => [join(b, 'project-tools/bin/mcp-server.mjs'), '--registry', r], on: false },
+  { id: 'tool-gate', ver: 'v0.4.0', badge: '零依赖', desc: '会话级单调工具门控，节省 schema token 不破缓存', repo: 'tool-gate', cmd: 'node', args: (b) => [join(b, 'tool-gate/bin/mcp-server.mjs')], on: false },
+  { id: 'dsh-ocr-light', ver: 'v0.5.0', badge: '离线 OCR', desc: 'PP-OCRv6 本地离线 OCR（保留原名，⭐2）', repo: 'dsh-ocr-light', cmd: 'node', args: (b) => [join(b, 'dsh-ocr-light/bin/mcp-server.mjs')], on: false },
+  { id: 'resolve', ver: 'v0.3.0', badge: 'FCPXML', desc: '声明式时间线生成 DaVinci Resolve .fcpxml 与桥接', repo: 'resolve', cmd: 'node', args: (b) => [join(b, 'resolve/bin/mcp-server.mjs')], on: false },
+  { id: 'pbip-forge', ver: 'v1.3.0', badge: 'Power BI', desc: '直接生成 .pbip 工程：TMDL、DAX 度量与 PBIR 页面', repo: 'pbip-forge', cmd: 'node', args: (b) => [join(b, 'pbip-forge/mcp/server.mjs')], on: false },
+  { id: 'mediakit', ver: 'v0.1.5', badge: 'Python', desc: '音视频分析、字幕、配音与卡点剪辑 MCP 服务', repo: 'mediakit', cmd: 'mediakit-mcp', args: () => [], on: false },
+];
+
+const HOSTS = [
+  { id: 'antigravity', label: 'Antigravity', file: '~/.gemini/antigravity/mcp_config.json', ext: 'json' },
+  { id: 'claude', label: 'Claude Code', file: '.mcp.json / ~/.claude.json', ext: 'json' },
+  { id: 'cursor', label: 'Cursor', file: '.cursor/mcp.json', ext: 'json' },
+  { id: 'windsurf', label: 'Windsurf', file: '~/.codeium/windsurf/mcp_config.json', ext: 'json' },
+  { id: 'opencode', label: 'OpenCode', file: 'opencode.json', ext: 'json' },
+  { id: 'codex', label: 'Codex', file: '~/.codex/config.toml', ext: 'toml' },
+];
+
+let activeHost = 'antigravity';
+const selected = new Set(SERVERS.filter((s) => s.on).map((s) => s.id));
+
+function join(base, rel) {
+  const b = (base || '/path/to/tools').trim().replace(/[\\/]+$/, '');
+  const useBackslash = b.includes('\\') && !b.includes('/');
+  const out = b + '/' + rel;
+  return useBackslash ? out.replace(/\//g, '\\') : out;
+}
+
+function tomlStr(v) {
+  return JSON.stringify(String(v));
+}
+
+function render() {
+  const base = document.getElementById('baseDir').value;
+  const skills = document.getElementById('skillsDir').value.trim() || '/path/to/skills';
+  const reg = document.getElementById('registryPath').value.trim() || '/path/to/tools.json';
+  const chosen = SERVERS.filter((s) => selected.has(s.id));
+  document.getElementById('selCount').textContent = chosen.length;
+  const host = HOSTS.find((h) => h.id === activeHost);
+  document.getElementById('fileHint').textContent = '配置文件：' + host.file;
+
+  let text = '';
+  if (activeHost === 'codex') {
+    text = chosen.map((s) => {
+      const a = s.args(base, skills, reg).map(tomlStr).join(', ');
+      return `[mcp_servers.${JSON.stringify(s.id)}]\ncommand = ${tomlStr(s.cmd)}\nargs = [${a}]`;
+    }).join('\n\n') || '# 请先勾选至少一个工具';
+  } else if (activeHost === 'opencode') {
+    const mcp = {};
+    for (const s of chosen) {
+      mcp[s.id] = { type: 'local', command: [s.cmd, ...s.args(base, skills, reg)], enabled: true };
+    }
+    text = JSON.stringify({ $schema: 'https://opencode.ai/config.json', mcp }, null, 2);
+  } else {
+    const mcpServers = {};
+    for (const s of chosen) {
+      mcpServers[s.id] = { command: s.cmd, args: s.args(base, skills, reg) };
+    }
+    text = JSON.stringify({ mcpServers }, null, 2);
+  }
+  document.getElementById('output').textContent = text;
+}
+
+const listEl = document.getElementById('toolsList');
+for (const s of SERVERS) {
+  const el = document.createElement('label');
+  el.className = 'item';
+  el.innerHTML = `<input type="checkbox" ${selected.has(s.id) ? 'checked' : ''} data-id="${s.id}">
+    <div><b><a href="https://github.com/Lee2277-t/${s.repo}" target="_blank" rel="noopener">${s.id}</a></b>
+    <span class="tag">${s.ver} · ${s.badge}</span>
+    <div class="desc">${s.desc}</div></div>`;
+  el.querySelector('input').addEventListener('change', (e) => {
+    if (e.target.checked) selected.add(s.id); else selected.delete(s.id);
+    render();
+  });
+  listEl.appendChild(el);
+}
+
+const tabsEl = document.getElementById('hostTabs');
+for (const h of HOSTS) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = h.label;
+  b.className = h.id === activeHost ? 'active' : '';
+  b.addEventListener('click', () => {
+    activeHost = h.id;
+    [...tabsEl.children].forEach((c, i) => c.className = HOSTS[i].id === activeHost ? 'active' : '');
+    render();
+  });
+  tabsEl.appendChild(b);
+}
+
+document.getElementById('baseDir').addEventListener('input', render);
+document.getElementById('skillsDir').addEventListener('input', render);
+document.getElementById('registryPath').addEventListener('input', render);
+document.getElementById('btnAll').addEventListener('click', () => {
+  SERVERS.forEach((s) => selected.add(s.id));
+  listEl.querySelectorAll('input').forEach((i) => i.checked = true);
+  render();
+});
+document.getElementById('btnNone').addEventListener('click', () => {
+  selected.clear();
+  listEl.querySelectorAll('input').forEach((i) => i.checked = false);
+  render();
+});
+document.getElementById('btnCopy').addEventListener('click', async () => {
+  const txt = document.getElementById('output').textContent;
+  try {
+    await navigator.clipboard.writeText(txt);
+    document.getElementById('status').innerHTML = '<span class="ok">已复制到剪贴板。</span> 粘贴前请把示例路径改为本机实际路径。';
+  } catch {
+    document.getElementById('status').textContent = '浏览器拒绝自动复制，请手动全选文本框复制。';
+  }
+});
+document.getElementById('btnDownload').addEventListener('click', () => {
+  const host = HOSTS.find((h) => h.id === activeHost);
+  const blob = new Blob([document.getElementById('output').textContent + '\n'], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `mcp-${host.id}.${host.ext}`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+render();
+</script>
+</body>
+</html>
