@@ -1,0 +1,28 @@
+# awesome-lee2277
+
+> Master index for LeeConstantine's offline-first accounting/audit utilities and universal MCP agent tools.
+
+## Key Pages
+
+- Landing page (Audit Toolbox + MCP Tools): https://lee2277-t.github.io/awesome-lee2277/
+- Interactive MCP Config Generator (12 servers, 6 hosts): https://lee2277-t.github.io/awesome-lee2277/mcp-config.html
+- Offline Audit Toolbox bundle: https://github.com/Lee2277-t/awesome-lee2277/releases/tag/v1.2-toolbox
+
+## Universal MCP Servers (stdio, `server.json` + `llms.txt`)
+
+- `dsh-ocr-light` (v0.5.0, offline PP-OCRv6): https://github.com/Lee2277-t/dsh-ocr-light
+- `skill-index` (v1.7.0, local skill search): https://github.com/Lee2277-t/skill-index
+- `repo-audit` (v1.2.0, pre-publish secret/SARIF audit): https://github.com/Lee2277-t/repo-audit
+- `miniapp-audit` (v1.2.0, WeChat mini-program check): https://github.com/Lee2277-t/miniapp-audit
+- `aigc-label` (v1.5.0, GB 45438-2025 OOXML label/audit): https://github.com/Lee2277-t/aigc-label
+- `zip-verify` (v1.1.1, ZIP CRC32/encoding/hash verifier): https://github.com/Lee2277-t/zip-verify
+- `font-subset` (v1.1.0, cmap check & webfont subsetting): https://github.com/Lee2277-t/font-subset
+- `project-tools` (v0.2.0, allowlisted CLI runner): https://github.com/Lee2277-t/project-tools
+- `tool-gate` (v0.4.0, monotonic tool gating): https://github.com/Lee2277-t/tool-gate
+- `resolve` (v0.3.0, DaVinci Resolve FCPXML/bridge): https://github.com/Lee2277-t/resolve
+- `pbip-forge` (v1.3.0, Power BI `.pbip` generator): https://github.com/Lee2277-t/pbip-forge
+- `mediakit` (v0.1.5, video/audio/subtitle MCP): https://github.com/Lee2277-t/mediakit
+
+## Offline Audit & Document Tools
+
+- `workpaper-filler`, `workpaper-quickfill`, `workpaper-verifier`, `gouji-reconciler`, `vouching-sampler`, `cutoff-tester`, `confirmation-letter`, `audit-reconciliation-desk`, `bank-statement-extractor`, `bank-confirmation-tool`, `word-batch-generator`, `pdf-page-tools`
