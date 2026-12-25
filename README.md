@@ -34,7 +34,7 @@
 | [skill-index v1.7.0](https://github.com/Lee2277-t/skill-index) | **全宿主 MCP / JS 引擎**：技能多到塞不进系统提示时，用关键词检索本机技能库，先给约 300 token 摘要，确定要用才读全文 |
 | [repo-audit v1.2.0](https://github.com/Lee2277-t/repo-audit) | **全宿主 MCP / CLI / pre-commit**：项目公开前体检，凭据特征、高熵候选、本机路径、基线与 SARIF 2.1.0 |
 | [miniapp-audit v1.2.0](https://github.com/Lee2277-t/miniapp-audit) | **全宿主 MCP**：微信小程序提审前自查，隐私接口、`requiredPrivateInfos` 缺项、静默失败点、包体积 |
-| [zip-verify v1.1.0](https://github.com/Lee2277-t/zip-verify) | **全宿主 MCP / JS 库**：交付包真能原样还原吗：逐条目 CRC 校验、与源目录逐文件对账、中文名编码风险 |
+| [zip-verify v1.1.1](https://github.com/Lee2277-t/zip-verify) | **全宿主 MCP / JS 库**：交付包真能原样还原吗：逐条目 CRC 校验、与源目录逐文件对账、中文名编码风险 |
 | [aigc-label v1.5.0](https://github.com/Lee2277-t/aigc-label) | **全宿主 MCP / CLI / Action**：给 docx/xlsx/pptx 写入、查验 AIGC 隐式标识（`docProps/custom.xml`）并做 17 项体检 |
 | [font-subset v1.1.0](https://github.com/Lee2277-t/font-subset) | **全宿主 MCP / JS 库**：按页面实际用到的字裁剪字体；零依赖直读 `cmap` 报缺字 |
 | [resolve v0.3.0](https://github.com/Lee2277-t/resolve) | **全宿主 MCP / JS 库**：用一份声明式剪辑清单生成可导入 DaVinci Resolve 的 `.fcpxml`（含 Studio/免费版桥接） |
