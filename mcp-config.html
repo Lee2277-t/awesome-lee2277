@@ -114,14 +114,15 @@ let activeHost = 'antigravity';
 const selected = new Set(SERVERS.filter((s) => s.on).map((s) => s.id));
 
 function join(base, rel) {
-  const b = (base || '/path/to/tools').trim().replace(/[\\/]+$/, '');
+  const b = (String(base || '').trim() || '/path/to/tools').replace(/[\\/]+$/, '');
   const useBackslash = b.includes('\\') && !b.includes('/');
   const out = b + '/' + rel;
   return useBackslash ? out.replace(/\//g, '\\') : out;
 }
 
 function tomlStr(v) {
-  return JSON.stringify(String(v));
+  // TOML basic strings must escape DEL (U+007F), unlike JSON.
+  return JSON.stringify(String(v)).replace(/\u007f/g, '\\u007f');
 }
 
 function render() {

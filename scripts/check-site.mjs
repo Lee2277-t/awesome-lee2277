@@ -36,8 +36,20 @@ assert.ok(scriptMatch, 'mcp-config.html missing inline script')
 const serversMatch = /const SERVERS = (\[[\s\S]*?\n\]);/.exec(scriptMatch[1])
 assert.ok(serversMatch, 'mcp-config.html missing SERVERS array')
 
-const sandbox = { join: (b, r) => `${b}/${r}` }
-const servers = vm.runInNewContext(serversMatch[1], sandbox)
+// Test the real browser helpers, not a stub that hides path/escaping regressions.
+const helpers = scriptMatch[1].slice(scriptMatch[1].indexOf('function join('), scriptMatch[1].indexOf('function render('))
+assert.ok(helpers.includes('function tomlStr('), 'mcp-config.html missing config helpers')
+const sandbox = {}
+vm.runInNewContext(helpers, sandbox, { timeout: 1000 })
+const servers = vm.runInNewContext(serversMatch[1], sandbox, { timeout: 1000 })
+assert.equal(sandbox.join('   ', 'repo/bin/mcp-server.mjs'), '/path/to/tools/repo/bin/mcp-server.mjs', 'blank path should use the displayed placeholder')
+assert.equal(sandbox.join('/', 'repo/bin/mcp-server.mjs'), '/repo/bin/mcp-server.mjs', 'Unix root must remain a root')
+assert.equal(sandbox.join('C:\\repo folder\\', 'tool/bin/server.mjs'), 'C:\\repo folder\\tool\\bin\\server.mjs', 'Windows path must preserve separators and spaces')
+assert.equal(sandbox.join('D:/tools/', 'tool/bin/server.mjs'), 'D:/tools/tool/bin/server.mjs')
+assert.equal(sandbox.tomlStr('a\x7fb'), '"a\\u007fb"', 'TOML DEL must be escaped')
+for (const value of ['C:\\tools\\folder with spaces', 'a"b', 'a\nb', '中文']) {
+  assert.equal(JSON.parse(sandbox.tomlStr(value)), value, 'TOML basic-string escape should round-trip ordinary input')
+}
 assert.ok(Array.isArray(servers) && servers.length >= 12, `expected >=12 servers, got ${servers.length}`)
 const ids = new Set()
 for (const s of servers) {
